@@ -11,5 +11,18 @@
       "http://172.17.0.1:8051/healthz",
       "https://sims.anatoarchives.win/sigflow/healthz"
     ]
+  },
+  {
+    "id": "circlab",
+    "name": "CircLab Sim",
+    "category": "Electronics & RF",
+    "description": "Unified interactive circuit simulator, SPICE/RF Smith Chart analyzer, analog filter studio, and 74-series mixed-signal lab.",
+    "path": "/circlab/",
+    "repo": "https://github.com/SurrealArts/circlab-sim",
+    "healthUrls": [
+      "http://circlab-sim:3000/healthz",
+      "http://172.17.0.1:8052/healthz",
+      "https://sims.anatoarchives.win/circlab/healthz"
+    ]
   }
 ]
