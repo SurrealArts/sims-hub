@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Anato Archives — Simulations Portal</title>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('color-scheme');
+          if (s === 'dark' || s === 'light') {
+            document.querySelector('meta[name="color-scheme"]').content = s;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SIM</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Anato Archives · Simulations</h1>
+            <span id="hub-version" class="version-pill">v—</span>
+          </div>
+          <p class="brand-sub">Live status &amp; directory of interactive engineering simulations</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="overall-pill" class="health-pill is-loading" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Checking services…</span>
+        </div>
+        <button type="button" id="refresh-btn" class="btn" title="Re-check simulation health">
+          Refresh
+        </button>
+        <button type="button" id="theme-btn" class="btn" aria-label="Toggle color theme">
+          Theme
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="summary-bar" aria-label="Service telemetry">
+        <span id="last-checked" class="meta-text">Waiting for first health probe…</span>
+        <span class="meta-text">Auto-refresh every 30s</span>
+      </section>
+
+      <section id="sim-grid" class="sim-grid" aria-label="Available simulations"></section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

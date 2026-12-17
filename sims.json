@@ -1,0 +1,15 @@
+[
+  {
+    "id": "sigflow",
+    "name": "SigFlow Sim",
+    "category": "Control Systems",
+    "description": "Interactive Signal Flow Graph & Block Diagram editor with step-by-step axiom reduction and interactive Mason's Gain Formula solvers.",
+    "path": "/sigflow/",
+    "repo": "https://github.com/SurrealArts/sigflow-sim",
+    "healthUrls": [
+      "http://sigflow-sim:3000/healthz",
+      "http://172.17.0.1:8051/healthz",
+      "https://sims.anatoarchives.win/sigflow/healthz"
+    ]
+  }
+]
