@@ -19,8 +19,25 @@ function isResolvedDark() {
 }
 
 function syncThemeButton() {
-  themeBtn.textContent = isResolvedDark() ? 'Light Mode' : 'Dark Mode';
+  const dark = isResolvedDark();
+  const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+  themeBtn.setAttribute('aria-label', label);
+  themeBtn.setAttribute('title', label);
 }
+
+const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+colorSchemeQuery.addEventListener('change', syncThemeButton);
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'color-scheme' || e.key === null) {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) {
+      meta.setAttribute('content', e.newValue === 'dark' || e.newValue === 'light' ? e.newValue : 'light dark');
+    }
+    syncThemeButton();
+  }
+});
 
 themeBtn.addEventListener('click', () => {
   const nextDark = !isResolvedDark();
